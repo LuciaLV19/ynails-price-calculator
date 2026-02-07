@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Ynails</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'sans': ['Quicksand', 'sans-serif'] },
+                    colors: {
+                        light: '#FDFCFE',
+                        pastel: '#F5F0FF',
+                        primary: '#A855F7',
+                        secondary: '#7E22CE',
+                        dark: '#3B0764',
+                    },
+                    borderRadius: { 'ynails': '2.5rem' },
+                    boxShadow: {
+                        'pop': '0 6px 0 0 #7E22CE',
+                        'pop-active': '0 2px 0 0 #7E22CE',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'ticket': 'fadeIn 0.4s ease-out forwards',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-pastel min-h-screen font-sans text-dark pb-10">
+
+    <header
+        class="bg-gradient-to-br from-primary to-secondary p-4 rounded-b-[3rem] shadow-2xl text-center relative overflow-hidden">
+        <div
+            class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]">
+        </div>
+        <div class="flex flex-col items-center">
+            <img src="./img/logo.png" alt="Ynails Logo" class="w-24 mb-2 rounded-full shadow-lg">
+            <div class="inline-block mt-2 bg-white/20 backdrop-blur-md px-4 py-1 rounded-full">
+                <p class="text-white text-[10px] font-bold uppercase tracking-[0.4em]">Calcula tu precio</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="p-6 space-y-8">
+        <!-- Base Service Selection -->
+        <section class="space-y-2">
+            <label class="font-black uppercase text-xs opacity-50 ml-2">Tipo de Servicio</label>
+            <div class="flex gap-3">
+                <button id="btn-nueva" onclick="setBase(20, 'Precio Base', this)" 
+                    class="base-btn flex-1 bg-primary text-white p-4 rounded-2xl font-black shadow-pop-active translate-y-1 transition-all">
+                    NUEVA (20€)
+                </button>
+                <button id="btn-relleno" onclick="setBase(17, 'Relleno', this)" 
+                    class="base-btn flex-1 bg-white text-primary p-4 rounded-2xl font-black shadow-pop transition-all">
+                    RELLENO (17€)
+                </button>
+            </div>
+        </section>
+
+        <!-- Length Section -->
+        <section class="bg-white p-5 rounded-[2rem] shadow-soft border border-primary/20">
+            <label class="text-[18px] font-black uppercase tracking-widest text-primary/80 ml-4 mb-4 block">Selecciona
+                largura</label>
+            <div class="grid grid-cols-5 gap-3">
+                <button onclick="updatePrice(0, 'Largo 1', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-lg shadow-pop transition-all active:scale-95">1</button>
+                <button onclick="updatePrice(1, 'Largo 2', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-base shadow-pop transition-all active:scale-95">2</button>
+                <button onclick="updatePrice(2, 'Largo 3', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-lg shadow-pop transition-all active:scale-95">3</button>
+                <button onclick="updatePrice(3, 'Largo 4', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-lg shadow-pop transition-all active:scale-95">4</button>
+                <button onclick="updatePrice(4, 'Largo 5', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-lg shadow-pop transition-all active:scale-95">5</button>
+                <button onclick="updatePrice(5, 'Largo 6', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-lg shadow-pop transition-all active:scale-95">6</button>
+                <button onclick="updatePrice(6, 'Largo 7', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-lg shadow-pop transition-all active:scale-95">7</button>
+                <button onclick="updatePrice(7, 'Largo 8', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-lg shadow-pop transition-all active:scale-95">8</button>
+                <button onclick="updatePrice(8, 'Largo 9', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-lg shadow-pop transition-all active:scale-95">9</button>
+                <button onclick="updatePrice(9, 'Largo 10', this)"
+                    class="largo-btn bg-pastel h-14 rounded-2xl font-black text-lg shadow-pop transition-all active:scale-95">10</button>
+            </div>
+        </section>
+
+        <!-- Design Section -->
+        <section class="bg-white p-5 rounded-[2rem] shadow-soft border border-primary/20">
+            <label class="text-[18px] font-black uppercase tracking-widest text-primary/80 ml-4 mb-3 block">Diseño Especial</label>
+            <div class="grid grid-cols-2 gap-3">
+                <button onclick="toggleExtra('Francesa', 2, this)"
+                    class="extra-btn w-full bg-pastel p-2 rounded-3xl shadow-sm flex justify-between items-center border-l-[12px] border-transparent transition-all duration-100">
+                    <span class="font-bold text-sm ml-1">Francesa</span>
+                    <span class="bg-light px-4 py-1 rounded-full font-black text-primary text-xs">+2€</span>
+                </button>
+
+                <button onclick="toggleExtra('Baby Boomer', 2, this)"
+                    class="extra-btn w-full bg-pastel p-2 rounded-3xl shadow-sm flex justify-between items-center border-l-[12px] border-transparent transition-all duration-100">
+                    <span class="font-bold text-sm ml-1">Baby Boomer</span>
+                    <span class="bg-light px-4 py-1 rounded-full font-black text-primary text-xs">+2€</span>
+                </button>
+
+                <button onclick="toggleExtra('Porcelana rosa', 1, this)"
+                    class="extra-btn w-full bg-pastel p-2 rounded-3xl shadow-sm flex justify-between items-center border-l-[12px] border-transparent transition-all duration-100">
+                    <span class="font-bold text-sm ml-1">Porcelana rosa</span>
+                    <span class="bg-light px-4 py-1 rounded-full font-black text-primary text-xs">+1€</span>
+                </button>
+
+                <button onclick="toggleExtra('Efecto Perla', 2, this)"
+                    class="extra-btn w-full bg-pastel p-2 rounded-3xl shadow-sm flex justify-between items-center border-l-[12px] border-transparent transition-all duration-100">
+                    <span class="font-bold text-sm ml-1">Efecto Perla</span>
+                    <span class="bg-light px-4 py-1 rounded-full font-black text-primary text-xs">+2€</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Pearls Section -->
+        <section class="bg-white p-5 rounded-[2rem] shadow-soft border border-primary/20">
+            <label
+                class="text-[18px] font-black uppercase tracking-widest text-primary/80 ml-4 mb-3 block">Perlas</label>
+            <div class="grid grid-cols-2 gap-4">
+                <div class="rounded-[2rem] p-2 shadow-soft text-center">
+                    <p class="text-[10px] font-black uppercase mb-2">Perla Mini</p>
+                    <div class="flex items-center justify-between bg-pastel rounded-xl p-2">
+                        <button onclick="changeQty(-1, 'p')"
+                            class="w-8 h-8 bg-white rounded-lg shadow-sm font-black text-primary">-</button>
+                        <span id="qty-labelP" class="text-xl font-black text-dark">0</span>
+                        <button onclick="changeQty(1, 'p')"
+                            class="w-8 h-8 bg-primary rounded-lg shadow-sm font-black text-white">+</button>
+                    </div>
+                </div>
+                <div class="p-2 rounded-[2rem] shadow-soft text-center">
+                    <p class="text-[10px] font-black uppercase mb-2">Perla XL</p>
+                    <div class="flex items-center justify-between bg-pastel rounded-xl p-2">
+                        <button onclick="changeQty(-1, 'g')"
+                            class="w-8 h-8 bg-white rounded-lg shadow-sm font-black text-primary">-</button>
+                        <span id="qty-labelG" class="text-xl font-black text-dark">0</span>
+                        <button onclick="changeQty(1, 'g')"
+                            class="w-8 h-8 bg-primary rounded-lg shadow-sm font-black text-white">+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Decorations Section -->
+        <section class="bg-white p-5 rounded-[2rem] shadow-soft border border-primary/5">
+            <label class="text-[18px] font-black uppercase tracking-widest text-primary/80 mb-4 block">Decoraciones &
+                Extras</label>
+            <div class="flex gap-3">
+                <select id="deco-select"
+                    class="flex-grow bg-pastel p-4 rounded-2xl font-bold text-dark border-2 border-transparent focus:border-primary focus:ring-0 outline-none transition-all">
+                    <option value="">Añadir decoración...</option>
+                    <option value="1|Lazo">Lazo (1€)</option>
+                    <option value="1|Oso">Oso (1€)</option>
+                    <option value="2|Flor 3D">Flor 3D (2€)</option>
+                    <option value="0.5|Pegatina">Pegatina (0.50€)</option>
+                </select>
+                <button onclick="addDeco()"
+                    class="bg-primary hover:bg-secondary text-white w-14 h-14 rounded-2xl font-black text-2xl shadow-pop active:translate-y-1 active:shadow-none transition-all flex items-center justify-center">+</button>
+            </div>
+        </section>
+
+        <!-- Ticket Section -->
+        <section class="bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-primary/10">
+            <div class="bg-primary/5 p-6 border-b border-dashed border-primary/20">
+                <h3 class="text-center font-black uppercase text-[18px] tracking-[0.3em] text-secondary">Resumen del Servicio</h3>
+            </div>
+            
+            <div id="ticket-items" class="p-6 space-y-4 min-h-[100px]">
+                </div>
+
+            <div class="p-6 bg-dark">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <p class="text-white/40 text-[10px] font-black uppercase tracking-widest">Total Estimado</p>
+                        <p class="text-white text-xs opacity-60">IVA incluido</p>
+                    </div>
+                    <span id="total-price" class="text-white text-4xl font-black tracking-tighter">20.00€</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let allOptions = [
+            { id: 1, name: 'Lazo', price: 1 },
+            { id: 2, name: 'Oso', price: 1 },
+            { id: 3, name: 'Flor 3D', price: 2 },
+            { id: 4, name: 'Efecto Perla', price: 2 },
+            { id: 5, name: 'Pegatina', price: 0.5 }
+        ];
+        let state = {
+            base: 20,
+            baseName: 'Precio Base',
+            largo: { val: 0, name: 'Largo 1' },
+            extras: [],
+            perlasGrandes: 0,
+            perlasPequeñas: 0,
+            decoraciones: []
+        };
+        function setBase(precio, nombre, el) {
+            document.querySelectorAll('.base-btn').forEach(btn => {
+                btn.classList.replace('bg-primary', 'bg-white');
+                btn.classList.replace('text-white', 'text-primary');
+                btn.classList.replace('shadow-pop-active', 'shadow-pop');
+                btn.classList.remove('translate-y-1');
+            });
+
+            el.classList.replace('bg-white', 'bg-primary');
+            el.classList.replace('text-primary', 'text-white');
+            el.classList.replace('shadow-pop', 'shadow-pop-active');
+            el.classList.add('translate-y-1');
+
+            state.base = precio;
+            state.baseName = nombre;
+            render();
+        }
+
+        function addDeco() {
+            const select = document.getElementById('deco-select');
+            if (!select.value) return;
+            const [price, name] = select.value.split('|');
+            const precioNum = parseFloat(price);
+            const itemExists = state.decoraciones.find(d => d.name === name);
+            if (itemExists) {
+                itemExists.cantidad += 1;
+            } else {
+                state.decoraciones.push({ name, price: precioNum, cantidad: 1 });
+            }
+            render();
+        }
+
+        function updateQty(index, valor) {
+            const deco = state.decoraciones[index];
+            if (!deco) return;
+            deco.cantidad = Math.max(0, deco.cantidad + valor);
+            if (deco.cantidad === 0) {
+                state.decoraciones.splice(index, 1);
+            }
+            render();
+        }
+
+        function renderTicket() {
+            const list = document.getElementById('ticket-items');
+            let lineas = [];
+            lineas.push(`<div class="flex justify-between"><span>${state.baseName || 'Precio Base'}</span><span class="font-bold">${state.base}€</span></div>`);
+
+            if (state.largo.val > 0) {
+                lineas.push(`
+                <div class="flex justify-between border-b border-gray-100 pb-1">
+                <span>${state.largo.name}</span><span class="font-bold">${state.largo.val}€</span>
+                </div>`)
+            }
+
+            state.extras.forEach(e => {
+                lineas.push(`
+                <div class="flex justify-between border-b border-gray-100 pb-1">
+                <span>${e.name}</span><span class="font-bold">+${e.price}€</span>
+                </div>`)
+            });
+
+            if (state.perlasGrandes > 0) {
+                lineas.push(`
+                <div class="flex justify-between border-b border-gray-100 pb-1">
+                <span>${state.perlasGrandes} Perlas Grandes</span>
+                <span class="font-bold">+${(state.perlasGrandes * 0.5).toFixed(2)}€</span>
+                </div>`)
+            }
+
+            if (state.perlasPequeñas > 0) {
+                lineas.push(`
+                <div class="flex justify-between border-b border-gray-100 pb-1">
+                <span>${state.perlasPequeñas} Perlas Pequeñas</span>
+                <span class="font-bold">+${(state.perlasPequeñas * 0.25).toFixed(2)}€</span>
+                </div>`)
+            }
+            state.decoraciones.forEach((d, index) => {
+                lineas.push(`
+                <div class="w-full flex justify-between items-center bg-light/30 p-3 rounded-2xl mb-2 animate-fade-in">
+                    <div class="flex flex-col flex-grow">
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm text-dark">${d.name}</span>
+                            <span class="bg-primary text-white text-[10px] px-2 py-0.5 rounded-full font-black">x${d.cantidad}</span>
+                        </div>
+                        <span class="text-[10px] opacity-40 font-bold">${d.price}€ unidad</span>
+                    </div>
+            
+                    <div class="flex items-center gap-3">
+                        <span class="font-black text-primary text-sm">+${(d.price * d.cantidad).toFixed(2)}€</span>
+                        <button onclick="updateQty(${index}, -1)" 
+                            class="w-8 h-8 bg-pastel rounded-xl shadow-sm text-primary font-black flex items-center justify-center active:scale-90 hover:bg-primary hover:text-white transition-colors">-</button>
+                        <button onclick="updateQty(${index}, 1)" 
+                        class="w-8 h-8 bg-primary text-white rounded-xl shadow-sm font-black flex items-center justify-center active:scale-90">+</button>
+                    </div>
+                </div>`);
+            });
+            list.innerHTML = lineas.length > 0 ? lineas.join('') : `<p class="text-center text-sm opacity-30 italic">No has seleccionado nada aún...</p>`;
+        }
+        function updatePrice(value, name, el) {
+            // 1. Buscamos todos los botones de largo
+            document.querySelectorAll('.largo-btn').forEach(btn => {
+                // Los dejamos todos en modo "reposo" (apagados)
+                btn.classList.remove('bg-primary', 'text-white', 'shadow-pop-active', 'translate-y-1');
+                btn.classList.add('bg-pastel', 'text-dark', 'shadow-pop');
+            });
+
+            // 2. Encendemos SOLO el que hemos pulsado
+            el.classList.remove('bg-pastel', 'text-dark', 'shadow-pop');
+            el.classList.add('bg-primary', 'text-white', 'shadow-pop-active', 'translate-y-1');
+
+            // 3. Actualizamos el estado y dibujamos
+            state.largo = { val: value, name: name };
+            render();
+        }
+
+        function toggleExtra(name, price, el) {
+            const index = state.extras.findIndex(e => e.name === name);
+            
+            const activeClasses = ['bg-primary/20', 'border-primary', 'shadow-[0_0_15px_rgba(168,85,247,0.3)]', 'scale-[1.02]', 'outline', 'outline-2', 'outline-primary', '-outline-offset-2'];
+            
+            if (index > -1) {
+                // APAGAR
+                state.extras.splice(index, 1);
+                el.classList.remove(...activeClasses);
+                el.classList.add('border-transparent');
+            } else {
+                // ENCENDER
+                state.extras.push({ name, price });
+                el.classList.remove('border-transparent');
+                el.classList.add(...activeClasses);
+            }
+            render();
+        }
+
+        function changeQty(v, size) {
+            if (size === 'g') {
+                state.perlasGrandes = Math.max(0, state.perlasGrandes + v);
+                document.getElementById('qty-labelG').innerText = state.perlasGrandes;
+            } else {
+                state.perlasPequeñas = Math.max(0, state.perlasPequeñas + v);
+                document.getElementById('qty-labelP').innerText = state.perlasPequeñas;
+            }
+            render();
+        }
+
+        function render() {
+            const totalExtras = state.extras.reduce((acc, curr) => acc + curr.price, 0);
+            const decoExtras = state.decoraciones.reduce((acc, curr) => acc + (curr.price * curr.cantidad), 0);
+            const total = state.base + state.largo.val + decoExtras + totalExtras + (state.perlasGrandes * 0.5) + (state.perlasPequeñas * 0.25);
+            document.getElementById('total-price').innerText = total + '€';
+            renderTicket();
+        }
+        render();
+    </script>
+</body>
+
+</html>
